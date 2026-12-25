@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#1c1a1a"/>
+      <stop offset="100%" stop-color="#0d0c0c"/>
+    </radialGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b82"/>
+      <stop offset="100%" stop-color="#c2183d"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- concentric "field" rings -->
+  <g fill="none" stroke="#ff284b" opacity="0.16">
+    <circle cx="400" cy="232" r="182"/>
+    <circle cx="400" cy="232" r="138"/>
+    <circle cx="400" cy="232" r="94"/>
+  </g>
+  <g fill="#ff284b" opacity="0.55">
+    <circle cx="400" cy="50" r="2.6"/><circle cx="582" cy="232" r="2.6"/>
+    <circle cx="400" cy="414" r="2.6"/><circle cx="218" cy="232" r="2.6"/>
+  </g>
+
+  <!-- bacteriophage head (icosahedral capsid) -->
+  <g filter="url(#glow)">
+    <polygon points="400,118 447,146 447,202 400,230 353,202 353,146"
+             fill="none" stroke="url(#head)" stroke-width="3"/>
+    <polygon points="400,118 447,146 400,174 353,146" fill="#ff284b" opacity="0.20"/>
+    <polygon points="400,174 447,146 447,202 400,230" fill="#ff284b" opacity="0.10"/>
+    <!-- genetic coil -->
+    <path d="M372 160 q28 -14 56 0 q-28 14 -56 0 q28 14 56 0 q-28 14 -56 0"
+          fill="none" stroke="#ff8fa3" stroke-width="2" opacity="0.9"/>
+  </g>
+
+  <!-- neck + sheath -->
+  <rect x="394" y="230" width="12" height="12" fill="#ff284b" opacity="0.85"/>
+  <rect x="388" y="242" width="24" height="62" rx="4" fill="none" stroke="#ff284b" stroke-width="2.5" opacity="0.85"/>
+  <g stroke="#ff284b" stroke-width="1.4" opacity="0.5">
+    <line x1="388" y1="255" x2="412" y2="255"/><line x1="388" y1="268" x2="412" y2="268"/>
+    <line x1="388" y1="281" x2="412" y2="281"/><line x1="388" y1="294" x2="412" y2="294"/>
+  </g>
+
+  <!-- base plate + tail fibers -->
+  <path d="M382 306 h36 l8 8 h-52 z" fill="#ff284b" opacity="0.85"/>
+  <g fill="none" stroke="#ff6b82" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+    <path d="M386 314 q-22 20 -44 34 q-14 9 -24 6"/>
+    <path d="M394 316 q-14 26 -30 44 q-10 11 -20 12"/>
+    <path d="M414 314 q22 20 44 34 q14 9 24 6"/>
+    <path d="M406 316 q14 26 30 44 q10 11 20 12"/>
+  </g>
+
+  <!-- labels -->
+  <text x="400" y="452" text-anchor="middle" fill="#f5f1ef"
+        font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="27" letter-spacing="6">科研可视化</text>
+  <text x="400" y="478" text-anchor="middle" fill="#8e8783"
+        font-family="Georgia,serif" font-size="13" letter-spacing="3.5">SCIENTIFIC VISUALIZATION · CONCEPT STUDY</text>
+</svg>
